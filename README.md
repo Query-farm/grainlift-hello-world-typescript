@@ -33,7 +33,8 @@ In a second terminal, run [`examples/query.sql`](examples/query.sql) (this uses
     export GRAINLIFT_DRIVER=$PWD/../grainlift/target/debug/libadbc_driver_grainlift.dylib  # .so on Linux
     uvx haybarn-cli < examples/query.sql
 
-The same script runs unchanged in the DuckDB CLI. It prints:
+The same script runs unchanged in the DuckDB 2.0 CLI. It attaches the service
+with `CREATE SECRET` and `ATTACH ... (TYPE adbc)`, then prints:
 
     ┌───────────────┐
     │    message    │

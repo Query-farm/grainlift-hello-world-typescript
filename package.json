@@ -1,6 +1,6 @@
 {
   "name": "@query-farm/grainlift-hello-world",
-  "version": "0.2.0",
+  "version": "0.3.0",
   "description": "A minimal ADBC service written in TypeScript with the Grainlift SDK",
   "private": true,
   "type": "module",
@@ -16,7 +16,7 @@
     "check": "tsc --noEmit && biome check ."
   },
   "dependencies": {
-    "@query-farm/grainlift": "git+https://github.com/Query-farm/grainlift-typescript.git#871796926edae0301260ed8b850c779bc27b27d0"
+    "@query-farm/grainlift": "git+https://github.com/Query-farm/grainlift-typescript.git#5835f8d595df3747257f5696333bd4c9809537cf"
   },
   "devDependencies": {
     "@apache-arrow/adbc-driver-manager": "0.24.0",

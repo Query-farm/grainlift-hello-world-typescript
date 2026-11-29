@@ -14,7 +14,7 @@ const EXAMPLE = fileURLToPath(new URL("../../../examples/query.sql", import.meta
 const HAYBARN = process.env.HAYBARN
   ? [process.env.HAYBARN]
   : spawnSync("uvx", ["--version"]).status === 0
-    ? ["uvx", "--from", "haybarn-cli>=1.5.5rc1", "haybarn"]
+    ? ["uvx", "--from", "haybarn-cli>=2.0.1rc3", "haybarn"]
     : undefined;
 const skip = !process.env.GRAINLIFT_DRIVER
   ? "Set GRAINLIFT_DRIVER"
@@ -74,7 +74,8 @@ test("`uvx haybarn-cli < examples/query.sql` returns the documented results", { 
       });
     });
     assert.equal(code, 0, stderr);
-    const [hello, numbers, runningTotal, disconnected] = results(stdout);
+    const [secret, hello, numbers, runningTotal, ...rest] = results(stdout);
+    assert.deepEqual(secret, [{ Success: true }]);
     assert.deepEqual(hello, [{ message: "Hello, world!" }]);
     assert.deepEqual(numbers, [{ numbers: 100000, total: "4999950000" }]); // HUGEINT sums are emitted as strings.
     assert.deepEqual(runningTotal, [
@@ -82,7 +83,7 @@ test("`uvx haybarn-cli < examples/query.sql` returns the documented results", { 
       { number: 2498, total: 3121251 },
       { number: 2497, total: 3118753 },
     ]);
-    assert.deepEqual(Object.values(disconnected![0]!), [true]);
+    assert.deepEqual(rest, []); // ATTACH and DETACH print nothing.
   } finally {
     await host.close();
   }
