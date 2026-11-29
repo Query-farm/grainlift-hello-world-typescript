@@ -28,7 +28,7 @@ jobs:
         uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
         with:
           repository: Query-farm/grainlift
-          ref: 6d2e8cca9cc149cbc6352b87e5c1a0318cd7136c
+          ref: 4446d1433d333a6a554eee3d37570b75996b85bc
           path: native-driver
           persist-credentials: false
       - uses: actions/setup-node@820762786026740c76f36085b0efc47a31fe5020 # v7.0.0
